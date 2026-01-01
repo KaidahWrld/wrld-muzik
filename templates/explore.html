@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Explore Music | WRLD MUZIK</title>
+</head>
+<body>
+
+<h1>Explore Music</h1>
+<p>All uploaded tracks</p>
+
+{% if songs %}
+    <ul>
+    {% for song in songs %}
+        <li>
+            <strong>{{ song }}</strong><br>
+
+            <audio controls>
+                <source src="{{ url_for('uploaded_file', filename=song) }}">
+            </audio><br>
+
+            <a href="{{ url_for('uploaded_file', filename=song) }}" download>
+                Download
+            </a>
+        </li>
+        <hr>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No songs uploaded yet.</p>
+{% endif %}
+
+<a href="{{ url_for('index') }}">Back Home</a>
+
+</body>
+</html>

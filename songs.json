@@ -1,0 +1,30 @@
+[
+    {
+        "artist": "Kaidah Wrld",
+        "title": "Trust Nobody",
+        "genre": "Hip-Hop",
+        "filename": "Kaidah_Wrld-Trust_Nobody.mp3",
+        "status": "approved"
+    },
+    {
+        "artist": "Kaidah Wrld",
+        "title": "Champion",
+        "genre": "Rap",
+        "filename": "Kaidah_Wrld-Champion.mp3",
+        "status": "approved"
+    },
+    {
+        "artist": "Another Artist",
+        "title": "Rising Star",
+        "genre": "Dancehall",
+        "filename": "Another_Artist-Rising_Star.mp3",
+        "status": "approved"
+    },
+    {
+        "artist": "Another Artist",
+        "title": "Dreams",
+        "genre": "Afrobeat",
+        "filename": "Another_Artist-Dreams.mp3",
+        "status": "approved"
+    }
+]

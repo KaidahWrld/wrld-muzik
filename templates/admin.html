@@ -1,0 +1,13 @@
+﻿<a href="/admin/logout" style="color:#aaa;">Logout</a>
+
+@app.route('/admin')
+def admin_dashboard():
+    if not session.get('admin_logged_in'):
+        return redirect(url_for('admin_login'))
+
+    with open('songs.json', 'r', encoding='utf-8') as f:
+        songs = json.load(f)
+
+    pending_songs = [s for s in songs if s['status'] == 'pending']
+    return render_template('admin.html', pending_songs=pending_songs)
+

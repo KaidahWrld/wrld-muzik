@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WRLD MUZIK INTER10MENT</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0a0a0a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        h1 {
+            font-size: 48px;
+            letter-spacing: 6px;
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 18px;
+            letter-spacing: 8px;
+            margin-top: 10px;
+            color: #aaa;
+        }
+
+        .search-box {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .search-box input {
+            width: 60%;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .section {
+            padding: 20px 40px;
+        }
+
+        .section h3 {
+            border-left: 5px solid #1db954;
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+
+        .songs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .song-card {
+            background: #111;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .song-card strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .song-card p {
+            margin: 4px 0;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>WRLD MUZIK</h1>
+    <h2>INTER10MENT</h2>
+</header>
+
+<!-- SEARCH (reserved for later logic, safe to keep) -->
+<div class="search-box">
+    <input type="text" placeholder="Search by artist, title or genre...">
+</div>
+
+<!-- TRENDING SONGS -->
+<div class="section">
+   <h2>Trending Songs</h2>
+
+{% if trending %}
+    {% for song in trending %}
+        <div>
+            <p>{{ song }}</p>
+
+            <audio controls>
+                <source src="{{ url_for('uploaded_file', filename=song) }}">
+            </audio>
+
+            <p>Plays: 0</p>
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>No trending songs yet.</p>
+{% endif %}
+
+<h2>Recently Added</h2>
+
+{% if songs %}
+    {% for song in songs %}
+        <div>
+            <p>{{ song }}</p>
+
+            <audio controls>
+                <source src="{{ url_for('uploaded_file', filename=song) }}">
+            </audio>
+
+            <a href="{{ url_for('uploaded_file', filename=song) }}" download>
+                Download
+            </a>
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>No songs uploaded yet.</p>
+{% endif %}
+
+
+<!-- RECENTLY ADDED -->
+<div class="section">
+    <h3>Recently Added</h3>
+
+    <div class="songs">
+        {% for song in recent %}
+        <div class="song-card">
+            <strong>{{ song.title }}</strong>
+            <p>{{ song.artist }}</p>
+            <p>{{ song.genre }}</p>
+
+            <audio controls onplay="registerPlay('{{ song.filename }}')">
+                <source src="/uploads/{{ song.filename }}" type="audio/mpeg">
+            </audio>
+
+            <p>Plays: {{ song.plays }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<footer>
+    © 2025 WRLD MUZIK INTER10MENT · Founded by Raphael Yamulola Ng’ambi (Kaidah Wrld)
+</footer>
+
+<script>
+function registerPlay(filename) {
+    fetch('/play/' + filename, { method: 'POST' });
+}
+</script>
+
+</body>
+</html>
