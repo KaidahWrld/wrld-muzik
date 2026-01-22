@@ -3,90 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <title>WRLD MUZIK INTER10MENT</title>
-
     <style>
         body {
-            margin: 0;
-            background: #0a0a0a;
-            color: white;
             font-family: Arial, sans-serif;
+            background: #0e0e0e;
+            color: #fff;
+            margin: 0;
+            padding: 0;
         }
 
         header {
             text-align: center;
-            padding: 40px 20px 20px;
+            padding: 30px 10px 10px;
         }
 
         h1 {
-            font-size: 48px;
-            letter-spacing: 6px;
             margin: 0;
+            font-size: 36px;
+            letter-spacing: 2px;
         }
 
         h2 {
+            margin: 5px 0 20px;
             font-size: 18px;
-            letter-spacing: 8px;
-            margin-top: 10px;
+            font-weight: normal;
             color: #aaa;
         }
 
-        .search-box {
+        .search-bar {
             text-align: center;
-            margin: 30px 0;
+            margin-bottom: 30px;
         }
 
-        .search-box input {
+        .search-bar input {
             width: 60%;
-            padding: 12px;
-            border-radius: 25px;
+            max-width: 400px;
+            padding: 10px;
+            border-radius: 5px;
             border: none;
-            outline: none;
-            font-size: 16px;
+            font-size: 14px;
         }
 
         .section {
-            padding: 20px 40px;
+            padding: 20px;
         }
 
         .section h3 {
-            border-left: 5px solid #1db954;
+            margin-bottom: 15px;
+            border-left: 4px solid #1db954;
             padding-left: 10px;
-            margin-bottom: 20px;
         }
 
         .songs {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
+            gap: 15px;
         }
 
-        .song-card {
-            background: #111;
+        .card {
+            background: #1a1a1a;
             padding: 15px;
-            border-radius: 10px;
+            border-radius: 8px;
         }
 
-        .song-card strong {
-            display: block;
-            margin-bottom: 4px;
+        .card h4 {
+            margin: 0 0 5px;
+            font-size: 16px;
         }
 
-        .song-card p {
-            margin: 4px 0;
-            font-size: 14px;
-            color: #ccc;
+        .card p {
+            margin: 0 0 10px;
+            font-size: 13px;
+            color: #aaa;
         }
 
         audio {
             width: 100%;
-            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .download {
+            display: block;
+            text-align: center;
+            background: #1db954;
+            color: #000;
+            text-decoration: none;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 13px;
         }
 
         footer {
             text-align: center;
-            padding: 30px;
-            color: #555;
-            font-size: 13px;
+            padding: 20px;
+            font-size: 12px;
+            color: #777;
         }
     </style>
 </head>
@@ -98,71 +109,46 @@
     <h2>INTER10MENT</h2>
 </header>
 
-<!-- SEARCH (reserved for later logic, safe to keep) -->
-<div class="search-box">
-    <input type="text" placeholder="Search by artist, title or genre...">
+<div class="search-bar">
+    <input type="text" placeholder="Search by artist, title or genre..." disabled>
 </div>
 
-<!-- TRENDING SONGS -->
 <div class="section">
-   <h2>Trending Songs</h2>
-
-{% if trending %}
-    {% for song in trending %}
-        <div>
-            <p>{{ song }}</p>
-
+    <h3>Trending Songs</h3>
+    <div class="songs">
+        {% for song in trending %}
+        <div class="card">
+            <h4>{{ song.title }}</h4>
+            <p>{{ song.artist }} · {{ song.genre }}</p>
             <audio controls>
-                <source src="{{ url_for('uploaded_file', filename=song) }}">
+                <source src="{{ url_for('uploaded_file', filename=song.filename) }}">
             </audio>
-
-            <p>Plays: 0</p>
-        </div>
-        <hr>
-    {% endfor %}
-{% else %}
-    <p>No trending songs yet.</p>
-{% endif %}
-
-<h2>Recently Added</h2>
-
-{% if songs %}
-    {% for song in songs %}
-        <div>
-            <p>{{ song }}</p>
-
-            <audio controls>
-                <source src="{{ url_for('uploaded_file', filename=song) }}">
-            </audio>
-
-            <a href="{{ url_for('uploaded_file', filename=song) }}" download>
+            <a class="download" href="{{ url_for('uploaded_file', filename=song.filename) }}" download>
                 Download
             </a>
         </div>
-        <hr>
-    {% endfor %}
-{% else %}
-    <p>No songs uploaded yet.</p>
-{% endif %}
+        {% else %}
+        <p>No trending songs yet.</p>
+        {% endfor %}
+    </div>
+</div>
 
-
-<!-- RECENTLY ADDED -->
 <div class="section">
     <h3>Recently Added</h3>
-
     <div class="songs">
         {% for song in recent %}
-        <div class="song-card">
-            <strong>{{ song.title }}</strong>
-            <p>{{ song.artist }}</p>
-            <p>{{ song.genre }}</p>
-
-            <audio controls onplay="registerPlay('{{ song.filename }}')">
-                <source src="/uploads/{{ song.filename }}" type="audio/mpeg">
+        <div class="card">
+            <h4>{{ song.title }}</h4>
+            <p>{{ song.artist }} · {{ song.genre }}</p>
+            <audio controls>
+                <source src="{{ url_for('uploaded_file', filename=song.filename) }}">
             </audio>
-
-            <p>Plays: {{ song.plays }}</p>
+            <a class="download" href="{{ url_for('uploaded_file', filename=song.filename) }}" download>
+                Download
+            </a>
         </div>
+        {% else %}
+        <p>No recent songs.</p>
         {% endfor %}
     </div>
 </div>
@@ -170,12 +156,6 @@
 <footer>
     © 2025 WRLD MUZIK INTER10MENT · Founded by Raphael Yamulola Ng’ambi (Kaidah Wrld)
 </footer>
-
-<script>
-function registerPlay(filename) {
-    fetch('/play/' + filename, { method: 'POST' });
-}
-</script>
 
 </body>
 </html>
