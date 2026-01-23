@@ -26,18 +26,29 @@ if not os.path.exists(SONGS_FILE):
 
 @app.route('/')
 def index():
+    query = request.args.get('q', '').lower()
+
     with open(SONGS_FILE, 'r', encoding='utf-8') as f:
         songs = json.load(f)
 
-    approved_songs = [s for s in songs if s.get('status') == 'approved']
+    approved = [s for s in songs if s.get('status') == 'approved']
 
-    trending = approved_songs[:5]
-    recent = approved_songs[::-1][:5]
+    if query:
+        approved = [
+            s for s in approved
+            if query in s['artist'].lower()
+            or query in s['title'].lower()
+            or query in s['genre'].lower()
+        ]
+
+    trending = approved[:5]
+    recent = approved[::-1][:5]
 
     return render_template(
         'index.html',
         trending=trending,
-        recent=recent
+        recent=recent,
+        query=query
     )
 
 # ---------------- SERVE AUDIO FILES ----------------

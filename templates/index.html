@@ -110,7 +110,14 @@
 </header>
 
 <div class="search-bar">
-    <input type="text" placeholder="Search by artist, title or genre..." disabled>
+    <form method="GET" action="/">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by artist, title or genre..."
+            value="{{ query }}"
+        >
+    </form>
 </div>
 
 <div class="section">
